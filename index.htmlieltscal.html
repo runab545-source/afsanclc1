@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS + SAT/GRE + CGPA Calculator</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  margin: 0; padding: 0;
+  display: flex; justify-content: center; align-items: center;
+  min-height: 100vh;
+}
+.container {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  width: 420px;
+  max-width: 95%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeIn 0.7s ease;
+}
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #333;
+}
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 2px solid #eee;
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.tab.active {
+  color: #2193b0;
+  border-bottom: 3px solid #2193b0;
+}
+.section { display: none; }
+.section.active { display: block; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+}
+
+.unique-btn {
+  width: 28%;
+  margin: 5px 2%;
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg,#ff6a00,#ee0979);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: 0.3s;
+  cursor: pointer;
+}
+.unique-btn:hover {
+  transform: scale(1.08);
+  background: linear-gradient(45deg,#ee0979,#ff6a00);
+}
+.unique-btn:active {
+  transform: scale(0.95);
+}
+
+.result {
+  background: #f1f1f1;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: bold;
+}
+.footer {
+  text-align: center;
+  margin-top: 15px;
+  color: #555;
+  font-size: 0.9em;
+}
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity:1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>IELTS • SAT/GRE • CGPA</h1>
+  
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('ielts', event)">IELTS</div>
+    <div class="tab" onclick="showTab('satgre', event)">SAT/GRE</div>
+    <div class="tab" onclick="showTab('cgpa', event)">CGPA</div>
+  </div>
+  
+  <!-- IELTS Calculator -->
+  <div id="ielts" class="section active">
+    <input type="number" id="listening" placeholder="Listening Score (0-9)">
+    <input type="number" id="reading" placeholder="Reading Score (0-9)">
+    <input type="number" id="writing" placeholder="Writing Score (0-9)">
+    <input type="number" id="speaking" placeholder="Speaking Score (0-9)">
+    <button class="unique-btn" onclick="calcIELTS()">Calculate</button>
+    <div class="result" id="ieltsResult">Overall Band: </div>
+  </div>
+  
+  <!-- SAT/GRE Calculator -->
+  <div id="satgre" class="section">
+    <input type="number" id="math" placeholder="Math Score">
+    <input type="number" id="verbal" placeholder="Verbal Score">
+    <button class="unique-btn" onclick="calcSATGRE()">Calculate</button>
+    <div class="result" id="satgreResult">Total Score: </div>
+  </div>
+  
+  <!-- CGPA Calculator -->
+  <div id="cgpa" class="section">
+    <input type="number" id="gpa1" placeholder="Semester 1 GPA">
+    <input type="number" id="gpa2" placeholder="Semester 2 GPA">
+    <input type="number" id="gpa3" placeholder="Semester 3 GPA">
+    <input type="number" id="gpa4" placeholder="Semester 4 GPA">
+    <button class="unique-btn" onclick="calcCGPA()">Calculate</button>
+    <div class="result" id="cgpaResult">CGPA: </div>
+  </div>
+  
+  <div class="footer">Credit: Afsan</div>
+</div>
+
+<script>
+function showTab(tab, evt){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  evt.currentTarget.classList.add('active');
+  document.getElementById(tab).classList.add('active');
+}
+
+// IELTS
+function calcIELTS(){
+  let l = parseFloat(document.getElementById('listening').value)||0;
+  let r = parseFloat(document.getElementById('reading').value)||0;
+  let w = parseFloat(document.getElementById('writing').value)||0;
+  let s = parseFloat(document.getElementById('speaking').value)||0;
+  let avg = (l+r+w+s)/4;
+  let final = (Math.round(avg*2)/2).toFixed(1); // round to nearest 0.5
+  document.getElementById('ieltsResult').innerText = "Overall Band: "+final;
+}
+
+// SAT/GRE
+function calcSATGRE(){
+  let m = parseFloat(document.getElementById('math').value)||0;
+  let v = parseFloat(document.getElementById('verbal').value)||0;
+  document.getElementById('satgreResult').innerText = "Total Score: "+(m+v);
+}
+
+// CGPA
+function calcCGPA(){
+  let g1 = parseFloat(document.getElementById('gpa1').value)||0;
+  let g2 = parseFloat(document.getElementById('gpa2').value)||0;
+  let g3 = parseFloat(document.getElementById('gpa3').value)||0;
+  let g4 = parseFloat(document.getElementById('gpa4').value)||0;
+  let cgpa = (g1+g2+g3+g4)/4;
+  document.getElementById('cgpaResult').innerText = "CGPA: "+cgpa.toFixed(2);
+}
+</script>
+
+</body>
+</html>
